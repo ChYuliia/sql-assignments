@@ -116,7 +116,20 @@ sql_assignments/
 │   │   └── 01_worksheet_triggers_events.sql
 │   └── README.md
 │
-└── README.md    
+├── Assignment_14_Final_Project/
+│   ├── docs/
+│   │   ├── Final_Project_Report.pdf
+│   │   ├── Project_Management_QA_Database_pm_db.pdf
+│   │   └── pm_db_erd.png
+│   ├── scripts/
+│   │   ├── 01_create_pm_db.sql
+│   │   ├── 02_insert_pm_db.sql
+│   │   ├── 03_expand_pm_db_7_tables.sql
+│   │   └── 04_final_queries_and_security.sql
+│   └── README.md
+│
+└── README.md
+ 
 ```
 ---
 
@@ -176,6 +189,11 @@ sql_assignments/
   - **Schema:** Oracle Tutorial (`OT`) (`locations`, `inventories`, `employees`, `old_job_titles`)
   - **Key Concepts:** Transaction control inside stored procedures (`SET autocommit = 0`, `START TRANSACTION`, `COMMIT`/`ROLLBACK` with `SQLEXCEPTION` handler), row-level `BEFORE UPDATE` and `AFTER UPDATE` triggers (`FOR EACH ROW`), `OLD` vs. `NEW` row references, null-safe change detection (`<=>`), conditional inventory threshold flagging, and automated audit logging tables (`CREATE TABLE ... AS SELECT ... WHERE 1 = 0`).
   - **Status:** Completed
+ 
+* **Assignment 14: Final Project — IT Project Management & QA Database**
+  - **Schema:** `pm_db` (7 InnoDB tables: `departments`, `employees`, `projects`, `tasks`, `time_logs`, `qa_reviews`, `task_audit_logs`)
+  - **Key Concepts:** End-to-end relational database design expanding the midterm schema to 7 normalized tables, referential integrity (`ON DELETE CASCADE` / `SET NULL`), `CHECK` constraints, 4-table `JOIN`, date calculations, subqueries (`IN`, `NOT IN`, `AVG`/`COALESCE`, DDL `CREATE TABLE ... AS SELECT`), CTE (`WITH`), updatable and complex views (`WITH CHECK OPTION`), B-Tree indexes, stored procedures (`IF`, `CASE`, `SQLWARNING`, `SQLEXCEPTION` transactions), `DETERMINISTIC` stored functions (Error 1418 resolution), `BEFORE`/`AFTER UPDATE` triggers for priority auto-lowering and audit logging, `SAVEPOINT`/`ROLLBACK` transaction control, 4-level RBAC security plan (`DBA`, `Manager`, `Engineer`, `Auditor`), least-privilege user (`pm_app_user`), and `REPEATABLE READ` / `SERIALIZABLE` isolation levels.
+  - **Status:** Completed
 ---
 
 # Execution Guide
@@ -197,8 +215,9 @@ Navigate into the desired module directory (e.g.,
 `Assignment_09_Subqueries/`,   
 `Assignment_10_Views_and_Transactions/`,   
 `Assignment_11_Stored_Programs/`,    
-`Assignment_12_Transactions_and_Stored_Procedures/`, or  
-`Assignment_13_Triggers_and_Events/`).
+`Assignment_12_Transactions_and_Stored_Procedures/`,   
+`Assignment_13_Triggers_and_Events/`, or
+`Assignment_14_Final_Project/`).
 
 ### 2. Initialize & Populate the Database
 Open **MySQL Workbench** and execute the setup scripts located in the `scripts/` subfolder in numerical order:
